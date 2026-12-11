@@ -52,11 +52,12 @@ Usage
 3. Analytic lines will be dropped from current analytic account and
    recreated on new analytic distribution.
 
-.. image:: https://raw.githubusercontent.com/OCA/account-analytic/20.0/account_move_update_analytic/static/description/update_from_invoice.png
-   :alt: Update from Invoice
+|Update from Invoice|
 
-.. image:: https://raw.githubusercontent.com/OCA/account-analytic/20.0/account_move_update_analytic/static/description/update_from_journals.png
-   :alt: Update from Journals
+|Update from Journals|
+
+.. |Update from Invoice| image:: https://raw.githubusercontent.com/OCA/account-analytic/20.0/account_move_update_analytic/static/description/update_from_invoice.png
+.. |Update from Journals| image:: https://raw.githubusercontent.com/OCA/account-analytic/20.0/account_move_update_analytic/static/description/update_from_journals.png
 
 Bug Tracker
 ===========
@@ -80,12 +81,12 @@ Authors
 Contributors
 ------------
 
--  Rémi - Le Filament <remi-filament>
--  Eduardo de Miguel (`Moduon <https://www.moduon.team/>`__)
--  Rafael Blasco (`Moduon <https://www.moduon.team/>`__)
--  `APSL-Nagarro <https://apsl.tech>`__:
+- Rémi - Le Filament <remi-filament>
+- Eduardo de Miguel (`Moduon <https://www.moduon.team/>`__)
+- Rafael Blasco (`Moduon <https://www.moduon.team/>`__)
+- `APSL-Nagarro <https://apsl.tech>`__:
 
-   -  Antoni Marroig <amarroig@apsl.net>
+  - Antoni Marroig <amarroig@apsl.net>
 
 Maintainers
 -----------
