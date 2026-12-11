@@ -1,6 +1,8 @@
 # Copyright 2026 Jarsa (https://www.jarsa.com/)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -12,7 +14,7 @@ class TestAccountMoveUpdateAnalytic(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.env.user.group_ids += cls.env.ref("analytic.group_analytic_accounting")
-        plan = cls.env["account.analytic.plan"].create({"name": "Test Plan"})
+        cls.plan = plan = cls.env["account.analytic.plan"].create({"name": "Test Plan"})
         cls.analytic_a, cls.analytic_b = cls.env["account.analytic.account"].create(
             [
                 {"name": "Analytic A", "plan_id": plan.id},
@@ -78,3 +80,40 @@ class TestAccountMoveUpdateAnalytic(AccountTestInvoicingCommon):
                 line.analytic_line_ids.analytic_distribution,
                 {str(self.analytic_b.id): 100},
             )
+
+    def test_mandatory_plan_requires_full_distribution(self):
+        invoice = self._post_invoice_with(self.analytic_a)
+        line = invoice.invoice_line_ids
+        self.plan.default_applicability = "mandatory"
+        wizard = self.wizard_model.with_context(
+            active_model="account.move.line", active_id=line.id
+        ).create({})
+        wizard.analytic_distribution = {str(self.analytic_b.id): 50}
+        with self.assertRaises(ValidationError):
+            wizard.update_analytic_lines()
+        self.assertEqual(line.analytic_distribution, {str(self.analytic_a.id): 100})
+
+    def test_user_without_analytic_group_is_denied(self):
+        invoice = self._post_invoice_with(self.analytic_a)
+        user = self.env["res.users"].create(
+            {
+                "name": "No Analytic",
+                "login": "no_analytic",
+                "group_ids": [
+                    Command.set([self.env.ref("account.group_account_invoice").id])
+                ],
+            }
+        )
+        self.assertFalse(user.has_group("analytic.group_analytic_accounting"))
+        action = self.env.ref(
+            "account_move_update_analytic.action_view_account_move_update_analytic_full"
+        )
+        with self.assertRaises(AccessError):
+            action.with_user(user).with_context(
+                active_model="account.move", active_ids=invoice.ids
+            ).run()
+        with self.assertRaises(AccessError):
+            self.wizard_model.with_user(user).with_context(
+                active_model="account.move.line",
+                active_id=invoice.invoice_line_ids.id,
+            ).create({})
