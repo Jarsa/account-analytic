@@ -9,7 +9,6 @@ class PurchaseOrder(models.Model):
 
     analytic_account_id = fields.Many2one(
         comodel_name="account.analytic.account",
-        string="Project",
         check_company=True,
         index="btree_not_null",
         help="Applied to every line of this order and to its bills.",

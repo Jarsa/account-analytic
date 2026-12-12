@@ -9,7 +9,6 @@ class AccountMove(models.Model):
 
     analytic_account_id = fields.Many2one(
         comodel_name="account.analytic.account",
-        string="Project",
         check_company=True,
         index="btree_not_null",
         help="Applied to every product line of this journal entry. Credit"

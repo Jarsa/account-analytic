@@ -12,7 +12,7 @@
                     groups="analytic.group_analytic_accounting"
                     invisible="analytic_account_id or state != 'draft' or move_type not in ('in_invoice', 'in_refund')"
                 >
-                    Set the project of the bill, so its lines get it automatically.
+                    Set the analytic account of the bill, so its lines get it automatically.
                 </div>
             </sheet>
             <group id="header_left_group" position="inside">
@@ -39,7 +39,7 @@
             <xpath expr="//search" position="inside">
                 <filter
                     name="group_by_analytic_account_id"
-                    string="Project"
+                    string="Analytic Account"
                     context="{'group_by': 'analytic_account_id'}"
                     groups="analytic.group_analytic_accounting"
                 />

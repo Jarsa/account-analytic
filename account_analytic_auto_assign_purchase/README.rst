@@ -32,12 +32,12 @@ Account Analytic Auto Assign Purchase
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-Adds a **Project** (analytic account) to the purchase order header.
-Every order line gets it in its analytic distribution, merged with what
-the native analytic distribution models already put there: only the plan
-of the project is replaced, the other columns are kept.
+Adds an **Analytic Account** to the purchase order header. Every order
+line gets it in its analytic distribution, merged with what the native
+analytic distribution models already put there: only the plan of that
+analytic account is replaced, the other columns are kept.
 
-The project is passed to the vendor bills of the order, see
+The analytic account is passed to the vendor bills of the order, see
 ``account_analytic_auto_assign_account_move``.
 
 **Table of contents**
@@ -48,8 +48,9 @@ The project is passed to the vendor bills of the order, see
 Usage
 =====
 
-Set **Project** on a purchase order. Its lines, and the vendor bill
-generated from them, will carry that analytic account automatically.
+Set **Analytic Account** on a purchase order. Its lines, and the vendor
+bill generated from them, will carry that analytic account
+automatically.
 
 Bug Tracker
 ===========
