@@ -9,10 +9,12 @@ class PurchaseOrderLine(models.Model):
 
     @api.depends("order_id.operating_unit_id")
     def _compute_analytic_distribution(self):  # pylint: disable=missing-return
-        for line in self:
+        # One super() call per operating unit: the distribution models read
+        # it from the context.
+        for unit, lines in self.grouped(
+            lambda line: line.order_id.operating_unit_id
+        ).items():
             super(
                 PurchaseOrderLine,
-                line.with_context(
-                    auto_assign_operating_unit_id=line.order_id.operating_unit_id.id
-                ),
+                lines.with_context(auto_assign_operating_unit_id=unit.id),
             )._compute_analytic_distribution()
