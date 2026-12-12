@@ -32,19 +32,19 @@ Account Analytic Auto Assign Account Move
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-Adds a **Project** (analytic account) to the header of invoices, bills
-and journal entries. Every product line gets it in its analytic
+Adds an **Analytic Account** to the header of invoices, bills and
+journal entries. Every product line gets it in its analytic
 distribution, merged with what the native analytic distribution models
-already put there: only the plan of the project is replaced, the other
-columns are kept.
+already put there: only the plan of that analytic account is replaced,
+the other columns are kept.
 
-Credit notes and duplicates keep the project. The project can be used to
-search and group invoices, and draft vendor bills without a project show
-a warning.
+Credit notes and duplicates keep the analytic account. It can be used to
+search and group invoices, and draft vendor bills without an analytic
+account show a warning.
 
 This module is also the base of ``account_analytic_auto_assign_sale``
-and ``account_analytic_auto_assign_purchase``, which pass the project of
-the order to its invoices.
+and ``account_analytic_auto_assign_purchase``, which pass the analytic
+account of the order to its invoices.
 
 **Table of contents**
 
@@ -55,8 +55,10 @@ Usage
 =====
 
 1. Activate *Analytic Accounting* in the Accounting settings.
-2. Open an invoice or bill in draft and set the **Project** field.
-3. Every product line gets the project in its analytic distribution.
+2. Open an invoice or bill in draft and set the **Analytic Account**
+   field.
+3. Every product line gets the analytic account in its analytic
+   distribution.
 
 Bug Tracker
 ===========
