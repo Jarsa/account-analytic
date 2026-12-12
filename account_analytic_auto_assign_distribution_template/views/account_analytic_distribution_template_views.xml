@@ -47,6 +47,22 @@
         </field>
     </record>
 
+    <record id="account_analytic_distribution_template_search_view" model="ir.ui.view">
+        <field name="name">account.analytic.distribution.template.search</field>
+        <field name="model">account.analytic.distribution.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
     <record
         id="action_account_analytic_distribution_template"
         model="ir.actions.act_window"
