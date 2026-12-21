@@ -3,7 +3,7 @@
     "version": "17.0.1.0.0",
     "summary": "Set analytic line form view as read-only",
     "author": "Jarsa",
-    "website": "https://www.jarsa.com",
+    "website": "https://github.com/OCA/account-analytic",
     "license": "LGPL-3",
     "category": "Accounting/Analytic",
     "depends": [
