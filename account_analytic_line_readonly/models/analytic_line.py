@@ -1,21 +1,20 @@
-from odoo import models
+# Copyright 2026 Jarsa
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
+
+from odoo import api, models
 
 
 class AccountAnalyticLine(models.Model):
     _inherit = "account.analytic.line"
 
+    @api.model
     def fields_get(self, allfields=None, attributes=None):
         fields = super().fields_get(allfields, attributes)
-        if not self._context.get("studio") and self.env[
+        if not self.env.context.get("studio") and self.env[
             "account.analytic.plan"
-        ].check_access_rights("read", raise_exception=False):
-            project_plan, other_plans = self.env[
-                "account.analytic.plan"
-            ]._get_all_plans()
-            for plan in project_plan + other_plans:
-                fname = plan._column_name()
-                if fname in fields:
-                    fields[fname]["string"] = plan.name
-                    fields[fname]["domain"] = f"[('plan_id', 'child_of', {plan.id})]"
+        ].has_access("read"):
+            # Editing the distribution rewrites the plan columns
+            for fname in [*self._get_plan_fnames(), "analytic_distribution"]:
+                if "readonly" in fields.get(fname, {}):
                     fields[fname]["readonly"] = True
         return fields
