@@ -1,0 +1,3 @@
+- [Jarsa](https://www.jarsa.com):
+  - Hector Meraz Chavez \<hector.meraz@jarsa.com\>
+  - Jesús Alan Ramos Rodríguez \<alan.ramos@jarsa.com\>
